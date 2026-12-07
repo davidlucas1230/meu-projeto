@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Gestão - Meu Projeto</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #333; }
+    header { background: #1e293b; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #cbd5e1; margin-left: 20px; text-decoration: none; font-weight: bold; }
+    nav a:hover { color: white; }
+    .container { max-width: 800px; margin: 30px auto; background: white; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .form-group { display: flex; gap: 10px; margin-bottom: 20px; }
+    input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; }
+    .badge { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Sistema de Controle — Meu Projeto</h2>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#registros">Registros</a>
+      <a href="#relatorios">Relatórios</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h3>Novo Registro no Sistema</h3>
+    <div class="form-group">
+      <input type="text" id="nome" placeholder="Digite o nome ou descrição do item...">
+      <button onclick="adicionar()">Cadastrar</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Descrição</th><th>Status</th></tr>
+      </thead>
+      <tbody id="lista">
+        <tr><td>#001</td><td>Módulo de Autenticação</td><td><span class="badge">Ativo</span></td></tr>
+        <tr><td>#002</td><td>Integração Contínua (CI)</td><td><span class="badge">Concluído</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <script>
+    let contador = 3;
+    function adicionar() {
+      const input = document.getElementById('nome');
+      if (!input.value.trim()) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>#00${contador++}</td><td>${input.value}</td><td><span class="badge">Ativo</span></td>`;
+      document.getElementById('lista').appendChild(tr);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
